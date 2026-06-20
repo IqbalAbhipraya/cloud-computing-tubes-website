@@ -152,7 +152,11 @@ $page_description = 'View, filter, and manage all reported bugs.';
                                     <?= htmlspecialchars($bug['title']) ?>
                                 </a>
                                 <?php if ($bug['description']): ?>
-                                    <p class="bug-desc-preview text-muted"><?= htmlspecialchars(mb_strimwidth($bug['description'], 0, 80, '…')) ?></p>
+                                    <?php 
+                                        $desc = $bug['description'];
+                                        $preview = (strlen($desc) > 80) ? substr($desc, 0, 77) . '…' : $desc;
+                                    ?>
+                                    <p class="bug-desc-preview text-muted"><?= htmlspecialchars($preview) ?></p>
                                 <?php endif; ?>
                             </td>
                             <td>
